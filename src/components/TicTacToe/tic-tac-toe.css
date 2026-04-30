@@ -3,10 +3,11 @@
   flex-direction: column;
   align-items: center;
   gap: var(--rtc-gap-s);
+  padding: var(--rtc-padding-s);
 }
 
 .ttt_message {
-  font-size: 24px;
+  font-size: clamp(18px, 2vw, 26px);
   font-weight: bold;
   text-align: center;
   min-height: 32px;
@@ -16,21 +17,23 @@
 
 .tic_tac_toe_section {
   display: grid;
-  grid-template-columns: repeat(3, 100px);
-  grid-template-rows: repeat(3, 100px);
+  grid-template-columns: repeat(3, minmax(80px, 1fr));
+  grid-auto-rows: minmax(80px, 1fr);
   gap: var(--rtc-gap-xs);
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  width: min(100%, 360px);
 }
 
 .tic_tac_toe_buttons {
-  height: 100px;
-  width: 100px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   cursor: pointer;
   border: 2px solid var(--rtc-color-1);
   border-radius: var(--rtc-br);
   background-color: white;
   transition: transform 0.2s;
+  font-size: clamp(18px, 2vw, 24px);
 }
 
 .tic_tac_toe_buttons:hover:not(:disabled) {
@@ -55,4 +58,34 @@
 
 .ttt_reset:hover {
   transform: scale(1.05);
+}
+
+.ttt_score_container {
+  display: flex;
+  gap: var(--rtc-gap-s);
+  margin-bottom: var(--rtc-gap-s);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ttt_score_item {
+  font-size: 16px;
+  color: var(--rtc-color-6);
+}
+
+.ttt_score_value {
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+@media (max-width: 480px) {
+  .tic_tac_toe_section {
+    width: min(100%, 320px);
+    gap: var(--rtc-gap-xs);
+  }
+
+  .ttt_score_container {
+    flex-direction: column;
+    align-items: center;
+  }
 }

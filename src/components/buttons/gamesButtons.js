@@ -1,6 +1,6 @@
 import './buttons.css';
 
-export function gamesButtons() {
+export function gamesButtons(onGameSelect) {
   let section = document.createElement('section');
   section.className = 'section_buttons';
 
@@ -8,24 +8,21 @@ export function gamesButtons() {
   btnRockPaperScissors.className = 'button_games';
   btnRockPaperScissors.innerText = 'Rock Paper Scissors';
   btnRockPaperScissors.onclick = function () {
-    localStorage.setItem('game', 'rockpaperscissors');
-    location.reload();
+    onGameSelect('rockpaperscissors');
   };
 
   let btnTicTacToe = document.createElement('button');
   btnTicTacToe.className = 'button_games';
   btnTicTacToe.innerText = 'Tic Tac Toe';
   btnTicTacToe.onclick = function () {
-    localStorage.setItem('game', 'tictactoe');
-    location.reload();
+    onGameSelect('tictactoe');
   };
 
   let btnHangman = document.createElement('button');
   btnHangman.className = 'button_games';
   btnHangman.innerText = 'Hangman';
   btnHangman.onclick = function () {
-    localStorage.setItem('game', 'hangman');
-    location.reload();
+    onGameSelect('hangman');
   };
 
   section.appendChild(btnRockPaperScissors);

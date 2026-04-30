@@ -8,20 +8,30 @@ const main = document.getElementById('app')
 
 const header = document.createElement('header')
 header.className = 'games_header'
-header.appendChild(gamesButtons())
 document.body.insertBefore(header, document.body.firstChild)
 
-let selectedGame = localStorage.getItem('game') || 'rockpaperscissors'
+function renderGame(game) {
+  localStorage.setItem('game', game)
+  main.innerHTML = ''
 
-if (selectedGame === 'rockpaperscissors') {
-  main.appendChild(loadRockPaperScissors())
+  if (game === 'rockpaperscissors') {
+    main.appendChild(loadRockPaperScissors())
+    return
+  }
+
+  if (game === 'tictactoe') {
+    main.appendChild(loadTic())
+    return
+  }
+
+  if (game === 'hangman') {
+    main.appendChild(loadHangman())
+    return
+  }
 }
 
-if (selectedGame === 'tictactoe') {
-  main.appendChild(loadTic())
-}
+header.appendChild(gamesButtons(renderGame))
 
-if (selectedGame === 'hangman') {
-  main.appendChild(loadHangman())
-}
+const selectedGame = localStorage.getItem('game') || 'rockpaperscissors'
+renderGame(selectedGame)
 
