@@ -78,6 +78,25 @@
   margin-left: 6px;
 }
 
+.reset_button {
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: var(--rtc-color-1);
+  border: none;
+  border-radius: var(--rtc-br);
+  color: var(--rtc-color-3);
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+.reset_button:hover {
+  transform: scale(1.03);
+  background-color: var(--rtc-color-6);
+}
+
 @media (max-width: 480px) {
   .tic_tac_toe_section {
     width: min(100%, 320px);

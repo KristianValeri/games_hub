@@ -91,6 +91,20 @@ export function loadTic() {
     createScoreItem('Empates: ', 'ttt_ties_points', 'ttt_ties')
   )
 
+  const resetScoresBtn = document.createElement('button')
+  resetScoresBtn.textContent = 'Resetear puntajes'
+  resetScoresBtn.className = 'reset_button'
+  resetScoresBtn.onclick = function () {
+    ;['ttt_player', 'ttt_ia', 'ttt_ties'].forEach((key) =>
+      localStorage.removeItem(key)
+    )
+    document.getElementById('ttt_player_points').textContent = 0
+    document.getElementById('ttt_ia_points').textContent = 0
+    document.getElementById('ttt_ties_points').textContent = 0
+  }
+
+  scoreContainer.appendChild(resetScoresBtn)
+
   const section = document.createElement('section')
   section.className = 'tic_tac_toe_section'
 
@@ -136,6 +150,7 @@ export function loadTic() {
           messageDisplay.textContent = "It's a tie!"
           disableAll(buttons)
           resetButton.style.display = 'block'
+          updateScore('ttt_ties', 'ttt_ties_points')
           return
         }
 
